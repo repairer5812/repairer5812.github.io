@@ -1,0 +1,30 @@
+---
+import resume from '../data/resume.json';
+import projects from '../data/projects.json';
+interface Props { about?: boolean; }
+const { about = false } = Astro.props;
+const links = resume.projects.map(project => ({
+  ...project,
+  url: projects.find(item => item.url === new URL(project.url, "https://repairer5812.github.io").href)?.url
+    ?? new URL(project.url, 'https://repairer5812.github.io').href,
+}));
+---
+<section class="profile-section wrap" id={about ? "projects" : "work"}>
+  <div class="profile-section-head">
+    <h2>공개 연구와 학습 도구</h2>
+    <p>대학원에서 공부하며 직접 만든 자료와 서비스를 공개하고 있습니다.</p>
+  </div>
+  <div class="profile-projects">
+    {links.map(project => (
+      <article>
+        <h3><a href={project.url}>{project.name} <span aria-hidden="true">↗</span></a></h3>
+        <p>{project.summary}</p>
+      </article>
+    ))}
+  </div>
+  <div class="profile-reading">
+    <a href="/blog">블로그 <span>AI 학습과 개발 기록 →</span></a>
+    <a href="/공부">공부 노트 <span>대학원 과목별 복습 자료 →</span></a>
+    <a href="/자료">자료 <span>공개 강의와 참고 자료 →</span></a>
+  </div>
+</section>
