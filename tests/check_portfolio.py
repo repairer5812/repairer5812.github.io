@@ -113,8 +113,17 @@ def run(args):
     if args.release:
         for origin in ("https://kyungchan-choi.vercel.app", "https://kc-public-profile.pages.dev"):
             for route in pages:
-                result = status(origin + quote(route))
-                check(result.startswith("200 " + SITE) and unquote(urlsplit(result.split(" ", 1)[-1]).path).rstrip("/") == (route.replace("/수업/", "/공부/", 1).rstrip("/") if route.startswith("/수업/") else route.rstrip("/")), f"6 {origin}{route}: {result}", errors)
+                url = origin + quote(route)
+                redirect = subprocess.run(["curl", "-sS", "-I", "--max-time", "20", "-o", "/dev/null",
+                                           "-w", "%{http_code} %{redirect_url}", url],
+                                          capture_output=True, text=True).stdout
+                check(redirect.startswith("301 ") and unquote(redirect[4:]) == SITE + route,
+                      f"6 exact 301 {origin}{route}: {redirect}", errors)
+                result = status(url)
+                # Astro's static legacy redirects serve a 200 meta-refresh document.
+                # curl follows only HTTP redirects, so the old path is retained here.
+                check(result.startswith("200 " + SITE) and unquote(urlsplit(result.split(" ", 1)[-1]).path).rstrip("/") == route.rstrip("/"),
+                      f"6 destination {origin}{route}: {result}", errors)
         hub = subprocess.run(["curl", "-fsSL", "https://kc-vercel-hub.vercel.app/"], capture_output=True,text=True).stdout
         check(bool(re.search(r'<h3 class="card-title"><a href="https://repairer5812.github.io/"[^>]*>[^<]*최경찬[^<]*</a></h3>', hub)),
               "7 Hub representative card migration", errors)
