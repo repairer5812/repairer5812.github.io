@@ -1,3 +1,4 @@
+export const contactEmail = 'repairer5812@gmail.com';
 export const inquiryUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSfUPBREQQyVwoauQWz_iZjrmt7HWYfTQ-H3r6cyFnIx2NP4vQ/viewform';
 
 export const services = [

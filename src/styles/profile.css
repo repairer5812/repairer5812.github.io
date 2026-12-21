@@ -107,3 +107,8 @@ main:has(.profile-inquiry) + .site-footer { margin-top: 0; }
 }
 
 main [id] { scroll-margin-top: 110px; }
+
+.inquiry-actions { display: grid; gap: 12px; justify-items: end; }
+.inquiry-email { color: white; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.inquiry-email:hover { color: var(--panel); }
+@media (max-width: 760px) { .inquiry-actions { justify-items: start; } }

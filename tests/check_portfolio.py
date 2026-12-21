@@ -68,8 +68,12 @@ def run(args):
         if path.is_file() and path.suffix in {".html", ".js", ".css", ".json", ".xml", ".svg"}:
             text = path.read_text(encoding="utf-8", errors="replace")
             check(not PROHIBITED.search(text), f"2 prohibited brand: {path.relative_to(DIST)}", errors)
-            check(not re.search(r"mailto:|tel:\+?\d|[A-Z0-9._%+-]+@gmail\.com|010[- ]?\d{4}[- ]?\d{4}", text, re.I),
-                  f"4 direct contact: {path.relative_to(DIST)}", errors)
+            check(not re.search(r"tel:\+?\d|010[- ]?\d{4}[- ]?\d{4}", text, re.I),
+                  f"4 phone number exposed: {path.relative_to(DIST)}", errors)
+            other = set(re.findall(r"[A-Z0-9._%+-]+@gmail\.com", text, re.I)) - {"repairer5812@gmail.com"}
+            check(not other, f"4 unexpected email {other}: {path.relative_to(DIST)}", errors)
+    for route in ("/", "/about/"):
+        check("mailto:repairer5812@gmail.com" in pages[route].text, f"4 public email missing on {route}", errors)
     for path in ("/blog/", "/공부/", "/about/", "/자료/", "/수업/"):
         check(path in pages, f"3 missing route {path}", errors)
     for path in ("/blog", "/공부", "/about", "/자료"):

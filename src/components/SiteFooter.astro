@@ -1,5 +1,5 @@
 ---
-import { inquiryUrl } from '../data/profile';
+import { inquiryUrl, contactEmail } from '../data/profile';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -13,6 +13,7 @@ const year = new Date().getFullYear();
         <h4>문의 및 링크</h4>
         <ul>
           <li><a href={inquiryUrl}>강의 및 컨설팅 문의</a></li>
+          <li><a href={`mailto:${contactEmail}`}>{contactEmail}</a></li>
           <li><a href="https://github.com/repairer5812">GitHub 프로필</a></li>
         </ul>
       </div>
