@@ -2,11 +2,11 @@
 /**
  * SiteHeader: 통합 사이트의 공통 헤더.
  * 최경찬 브랜드와 주요 메뉴, 문의 링크.
- * activeNav: 'home' | 'about' | 'courses' | 'blog' | 'resources' 중 현재 페이지를 강조.
+ * activeNav: 'home' | 'about' | 'training' | 'courses' | 'blog' | 'resources' 중 현재 페이지를 강조.
  */
 import { inquiryUrl } from '../data/profile';
 interface Props {
-  activeNav?: 'home' | 'about' | 'courses' | 'blog' | 'resources';
+  activeNav?: 'home' | 'about' | 'training' | 'courses' | 'blog' | 'resources';
 }
 const { activeNav } = Astro.props;
 
@@ -15,6 +15,7 @@ const { activeNav } = Astro.props;
 const links = [
   { key: 'home', href: '/', label: '홈' },
   { key: 'about', href: '/about', label: '소개' },
+  { key: 'training', href: '/training', label: '강의' },
   { key: 'courses', href: 'https://repairer5812.github.io/ai-study-hub/', label: '공부' },
   { key: 'blog', href: '/blog', label: '블로그' },
   { key: 'resources', href: '/자료', label: '자료' },

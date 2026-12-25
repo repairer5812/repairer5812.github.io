@@ -1,0 +1,55 @@
+---
+/** 연수에서 만든 수업 도구를 방문자가 직접 써 보는 화면. JS가 없어도 3, 4, 5 삼각형은 보인다. */
+const sides = [{ id: 'a', value: 3, label: '왼쪽 변' }, { id: 'b', value: 4, label: '오른쪽 변' }, { id: 'c', value: 5, label: '밑변' }];
+---
+<section class="demo" id="demo">
+  <div class="wrap">
+    <div class="profile-section-head">
+      <h2>이렇게 부탁하면<br/>수업 도구가 됩니다</h2>
+      <p>학교 연수에서 만든 도구를 홈페이지에 맞게 줄였습니다. 막대를 움직여 언제 삼각형이 되는지 찾아보세요.</p>
+    </div>
+    <div class="demo-grid">
+      <figure class="demo-prompt">
+        <figcaption>연수에서 AI에게 준 부탁</figcaption>
+        <blockquote>중학교 수학 도형 수업에 쓸 학습 도구를 만들어줘. 학생이 세 변의 길이를 직접 바꿔 보면서 삼각형이 되는 때와 안 되는 때를 눈으로 알게 해줘.</blockquote>
+      </figure>
+      <div class="demo-tool" data-demo>
+        <svg viewBox="0 0 480 240" role="img" aria-labelledby="demo-result">
+          <circle data-arc="a" cx="140" cy="200" r="120" /><circle data-arc="b" cx="340" cy="200" r="160" />
+          <path data-tri d="M140 200 L212 104 L340 200 Z" />
+          <line data-side="a" x1="140" y1="200" x2="212" y2="104" /><line data-side="b" x1="340" y1="200" x2="212" y2="104" />
+          <line data-side="c" x1="140" y1="200" x2="340" y2="200" />
+        </svg>
+        <p class="demo-result" id="demo-result" aria-live="polite">3 + 4 는 5보다 큽니다. 삼각형이 됩니다.</p>
+        <div class="demo-sliders">
+          {sides.map(s => (
+            <label><span>{s.label}</span><input type="range" min="1" max="9" step="1" value={s.value} data-input={s.id} /><output data-out={s.id}>{s.value}</output></label>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import { describeTriangle, layoutTriangle } from '../data/triangle';
+  document.querySelectorAll<HTMLElement>('[data-demo]').forEach((root) => {
+    const find = <T extends Element>(q: string) => root.querySelector<T>(q)!;
+    const set = (el: Element, attrs: Record<string, number | string>) => Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+    const inputs = ['a', 'b', 'c'].map((id) => find<HTMLInputElement>(`[data-input="${id}"]`));
+    const draw = () => {
+      const [a, b, c] = inputs.map((i) => Number(i.value));
+      const g = layoutTriangle(a, b, c);
+      set(find('[data-arc="a"]'), { cx: g.left.x, cy: g.left.y, r: g.ra });
+      set(find('[data-arc="b"]'), { cx: g.right.x, cy: g.right.y, r: g.rb });
+      set(find('[data-side="a"]'), { x1: g.left.x, y1: g.left.y, x2: g.endA.x, y2: g.endA.y });
+      set(find('[data-side="b"]'), { x1: g.right.x, y1: g.right.y, x2: g.endB.x, y2: g.endB.y });
+      set(find('[data-side="c"]'), { x1: g.left.x, y1: g.left.y, x2: g.right.x, y2: g.right.y });
+      set(find('[data-tri]'), { d: g.closed ? `M${g.left.x} ${g.left.y} L${g.endA.x} ${g.endA.y} L${g.right.x} ${g.right.y} Z` : '' });
+      root.classList.toggle('is-open', !g.closed);
+      find('.demo-result').textContent = describeTriangle(a, b, c);
+      inputs.forEach((i) => { find(`[data-out="${i.dataset.input}"]`).textContent = i.value; });
+    };
+    inputs.forEach((i) => i.addEventListener('input', draw));
+    draw();
+  });
+</script>

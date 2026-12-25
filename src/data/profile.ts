@@ -21,18 +21,3 @@ export const services = [
     topics: ['생성형 AI 활용', 'LLM과 프롬프트', 'AI 에이전트 실습'],
   },
 ];
-
-export const career = [
-  {
-    title: '수학 교사 10년',
-    description: '수학 교육 현장에서 학생의 이해 수준을 고려해 수업을 설계하고 가르쳤습니다.',
-  },
-  {
-    title: 'AI 교육 커리큘럼 개발',
-    description: '리더, 교원, 기관 대상 AI 교육 경험을 바탕으로 학습 목표와 실습 내용을 구성합니다.',
-  },
-  {
-    title: '공공 교육 프로젝트 PM',
-    description: '공공 교육 프로젝트의 기획과 운영을 경험하며 교육 설계와 실제 수행을 연결해 왔습니다.',
-  },
-];

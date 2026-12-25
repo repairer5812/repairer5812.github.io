@@ -48,10 +48,6 @@
 .profile-portrait figcaption strong { font-size: 1.4rem; font-weight: 780; }
 .profile-portrait figcaption span { color: var(--ink-2); font-size: .9rem; font-weight: 450; }
 .profile-visually-hidden { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
-.profile-proof { position: relative; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.4rem 2.4rem; padding-block: 1.5rem; border-block: 1px solid var(--border-strong); }
-.profile-proof h3 { font-size: 1.15rem; font-weight: 780; }
-.profile-proof p { font-size: .95rem; font-weight: 450; color: var(--ink-2); margin-top: .35rem; word-break: keep-all; }
-.profile-proof > a { grid-column: 1 / -1; justify-self: end; }
 .profile-section { padding-block: clamp(3.25rem, 7vw, 5.75rem); }
 .profile-section-head { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); gap: 1.2rem 2rem; align-items: end; margin-bottom: 2.2rem; }
 .profile-section-head h2,.profile-inquiry h2 { font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 1.2; letter-spacing: -.025em; font-weight: 800; }
@@ -71,7 +67,7 @@
 .profile-steps li::before { content: "0" counter(steps); color: var(--accent-strong); font-weight: 700; }
 .profile-steps h3 { font-size: 1.3rem; margin: .5rem 0; }
 .profile-projects { border-top: 2px solid var(--ink); }
-.profile-projects article { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0,1.1fr); gap: 1.4rem; border-bottom: 1px solid var(--border-strong); padding: 1.4rem 0; }
+.profile-projects article { display: grid; align-items: center; grid-template-columns: minmax(0, .8fr) minmax(0,1.2fr); gap: 1.4rem; border-bottom: 1px solid var(--border-strong); padding: 1.4rem 0; }
 .profile-projects h3 { font-size: 1.2rem; line-height: 1.4; }
 .profile-projects a { color: var(--ink); }
 .profile-projects a:hover { color: var(--accent-strong); text-decoration: underline; }
@@ -94,9 +90,7 @@ main:has(.profile-inquiry) + .site-footer { margin-top: 0; }
 @media (max-width: 760px) {
   .profile-hero { grid-template-columns: 1fr; gap: 1.5rem; padding-block: 2rem; }
   .profile-portrait { width: min(56%,230px); justify-self: center; }
-  .profile-proof { grid-template-columns: 1fr; gap: 1rem; }
-  .profile-proof > a { justify-self: start; }
-  .profile-section-head,.profile-service,.profile-projects article,.profile-research,.inquiry-layout { grid-template-columns: 1fr; gap: .8rem; }
+      .profile-section-head,.profile-service,.profile-projects article,.profile-research,.inquiry-layout { grid-template-columns: 1fr; gap: .8rem; }
   .profile-section-head { margin-bottom: 1.5rem; }
   .profile-steps,.profile-reading { grid-template-columns: 1fr; gap: 1rem; }
   .profile-inquiry .profile-button { justify-self: start; }
@@ -112,3 +106,75 @@ main [id] { scroll-margin-top: 110px; }
 .inquiry-email { color: white; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .inquiry-email:hover { color: var(--panel); }
 @media (max-width: 760px) { .inquiry-actions { justify-items: start; } }
+
+/* 강의와 연수 */
+.page-head .page-lead { word-break: keep-all; }
+.training-block { padding-block: 1rem 0; }
+.cases { display: grid; gap: clamp(2.4rem,5vw,4rem); }
+.case { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 1.4rem clamp(1.6rem,4vw,3rem); align-items: start; }
+.case img, .profile-projects img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border: 1px solid var(--border-strong); }
+.case figcaption { margin-top: .6rem; font-size: .88rem; font-weight: 450; color: var(--ink-2); word-break: keep-all; }
+.case h3 { font-size: clamp(1.35rem,2.4vw,1.7rem); line-height: 1.35; font-weight: 780; }
+.case p { margin-top: .7rem; font-weight: 450; color: var(--ink-2); word-break: keep-all; }
+.case .case-for { margin: 0 0 .3rem; font-weight: 700; color: var(--accent-strong); }
+.case h4 { margin-top: 1.1rem; font-size: 1rem; font-weight: 750; }
+.takeaways { list-style: none; margin-top: .4rem; border-top: 1px solid var(--border-strong); }
+.takeaways li { padding-block: .45rem; border-bottom: 1px solid var(--border); font-weight: 600; word-break: keep-all; }
+.case details { margin-top: .8rem; }
+.case summary { min-height: 44px; display: list-item; align-content: center; cursor: pointer; font-weight: 700; }
+.case details ol { padding-left: 1.4rem; color: var(--ink-2); font-weight: 450; }
+.case .case-record { font-size: .95rem; }
+.case .profile-text-link { margin-top: .8rem; }
+.section-more { margin-top: 1.8rem; }
+
+/* 연도별 목록: 경력, 강의, 교육 사업 */
+.record { list-style: none; border-top: 2px solid var(--ink); }
+.record li { display: grid; grid-template-columns: 8rem minmax(0,1.3fr) minmax(0,1fr); gap: .3rem 1.4rem; padding-block: 1rem; border-bottom: 1px solid var(--border-strong); word-break: keep-all; }
+.record strong { font-size: 1.08rem; font-weight: 750; }
+.record span, .record p { font-weight: 450; color: var(--ink-2); }
+.record .record-year { font-variant-numeric: tabular-nums; font-weight: 600; }
+.record.career li > span:last-child { font-weight: 700; color: var(--ink); }
+.faq { border-top: 2px solid var(--ink); }
+.faq div { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: .3rem 2rem; padding-block: 1.1rem; border-bottom: 1px solid var(--border-strong); word-break: keep-all; }
+.faq dt { font-weight: 750; }
+.faq dd { font-weight: 450; color: var(--ink-2); }
+@media (max-width: 760px) {
+  .case, .faq div { grid-template-columns: 1fr; }
+  .record li { grid-template-columns: 1fr; padding-block: .9rem; }
+}
+.record.career ul { margin-top: .4rem; padding-left: 1.1rem; color: var(--ink-2); font-weight: 450; }
+.record.career ul li { display: list-item; padding: .1rem 0; border: 0; }
+.record.career > li > span:last-child { font-weight: 700; color: var(--ink); }
+
+/* AX 컨설팅 안내 */
+.ax-offer { display: grid; grid-template-columns: minmax(0,.75fr) minmax(0,1.25fr); gap: .6rem 2rem; margin-top: 2.6rem; padding-block: 1.6rem; border-block: 2px solid var(--ink); }
+.ax-offer h3 { font-size: clamp(1.35rem,2.4vw,1.7rem); font-weight: 780; }
+.ax-offer p { font-weight: 450; color: var(--ink-2); word-break: keep-all; }
+
+/* 강점 */
+.why { background: var(--ink); color: white; padding-block: clamp(3.25rem,7vw,5.75rem); }
+.why h2 { font-size: clamp(1.9rem,3.4vw,2.9rem); line-height: 1.25; letter-spacing: -.025em; font-weight: 800; }
+.why dl { margin-top: 2.2rem; }
+.why dl div { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); gap: .4rem 2rem; padding-block: 1.5rem; border-top: 1px solid rgba(255,255,255,.3); }
+.why dt { font-size: clamp(1.25rem,2.2vw,1.6rem); line-height: 1.4; font-weight: 750; word-break: keep-all; }
+.why dd { font-weight: 450; color: rgba(255,255,255,.86); word-break: keep-all; }
+
+/* 직접 써 보는 수업 도구 */
+.demo { background: var(--panel); padding-block: clamp(3rem,6vw,5rem); }
+.demo-grid { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 1.6rem clamp(1.6rem,4vw,3rem); align-items: center; }
+.demo-prompt figcaption { font-weight: 700; color: var(--accent-strong); }
+.demo-prompt blockquote { margin-top: .6rem; font-size: clamp(1.15rem,1.9vw,1.4rem); line-height: 1.65; font-weight: 600; word-break: keep-all; }
+.demo-tool { background: white; border: 1px solid var(--border-strong); padding: clamp(1rem,2.5vw,1.6rem); }
+.demo-tool svg { display: block; width: 100%; height: auto; }
+.demo-tool circle { fill: none; stroke: var(--border-strong); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.demo-tool path { fill: var(--accent-tint); }
+.demo-tool line { stroke: var(--accent-strong); stroke-width: 5; stroke-linecap: round; }
+.demo-tool line[data-side="c"] { stroke: var(--ink); }
+.demo-result { margin-top: .6rem; min-height: 3.2em; font-weight: 700; color: var(--accent-strong); word-break: keep-all; }
+.is-open .demo-result { color: var(--ink); }
+.demo-sliders label { display: grid; grid-template-columns: 5.2rem minmax(0,1fr) 1.6rem; align-items: center; gap: .8rem; min-height: 44px; font-weight: 600; }
+.demo-sliders input { width: 100%; height: 44px; accent-color: var(--accent-strong); cursor: pointer; }
+.demo-sliders output { font-size: 1.2rem; font-weight: 750; text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .demo-grid, .why dl div, .ax-offer { grid-template-columns: 1fr; } }
+.case h3, .why h2 { text-wrap: balance; word-break: keep-all; }
+.profile-inquiry p { word-break: keep-all; }

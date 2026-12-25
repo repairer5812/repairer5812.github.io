@@ -2,37 +2,36 @@
 import Base from '../layouts/Base.astro';
 import ProfileHero from '../components/ProfileHero.astro';
 import ProfileInquiry from '../components/ProfileInquiry.astro';
+import Programs from '../components/Programs.astro';
+import TriangleDemo from '../components/TriangleDemo.astro';
+import WhyMe from '../components/WhyMe.astro';
 import ProfileProjects from '../components/ProfileProjects.astro';
-import { career, services } from '../data/profile';
+import { inquiryUrl, services } from '../data/profile';
 import '../styles/profile.css';
+const ax = services[0];
 ---
-<Base title="최경찬 | AX 컨설팅, AI 교육, AI 강의" description="수학 교사 10년과 AI 교육 프로젝트 PM 경험을 바탕으로 현장에 맞는 AI 교육, 강의, AX 컨설팅을 설계합니다." activeNav="home">
+<Base title="최경찬 | AX 컨설팅, AI 교육, AI 강의" description="최경찬은 알파코 AX혁신실 AX팀장입니다. 수학 교사와 정보교사로 10년 넘게 가르친 경험과 AI 교육 PM 경험으로 AI 강의, 교원 연수, AX 컨설팅을 합니다." activeNav="home">
   <ProfileHero />
-  <section class="profile-proof wrap" id="career" aria-label="주요 경력">
-    <h2 id="about" class="profile-visually-hidden">주요 경력</h2>
-    {career.map(item => <article><h3>{item.title}</h3><p>{item.description}</p></article>)}
-    <a class="profile-text-link" href="/about">경력과 연구 더 보기 <span aria-hidden="true">→</span></a>
-  </section>
-
-  <section class="profile-section wrap" id="services">
+  <TriangleDemo />
+  <section class="profile-section wrap" id="training">
     <div class="profile-section-head">
-      <h2>어떤 도움이<br/>필요하신가요?</h2>
-      <p>조직의 AI 활용부터 교육과 강의까지, 참여자의 수준과 현장의 목적에 맞춰 내용을 구성합니다.</p>
+      <h2>누구를 위한<br/>강의를 찾으세요?</h2>
+      <p>참가자가 강의 시간에 직접 만들고, 만든 것을 가지고 돌아갑니다.</p>
     </div>
-    <div class="profile-services">
-      {services.map(service => (
-        <article class="profile-service">
-          <div><h3>{service.name}</h3><p class="profile-audience">{service.audience}</p></div>
-          <div><p>{service.description}</p><ul>{service.topics.map(topic => <li>{topic}</li>)}</ul></div>
-        </article>
-      ))}
-    </div>
+    <Programs />
+    <p class="section-more"><a class="profile-text-link" href="/training">차시 구성과 강의 이력 보기 <span aria-hidden="true">→</span></a></p>
+    <aside class="ax-offer" id="services">
+      <h3>{ax.name}</h3>
+      <div><p>{ax.description}</p><a class="profile-text-link" href={inquiryUrl}>컨설팅 문의 <span aria-hidden="true">→</span></a></div>
+    </aside>
   </section>
+  <span id="about"></span><span id="career"></span>
+  <WhyMe />
   <section class="profile-approach" id="approach">
     <div class="wrap">
       <div class="profile-section-head">
-        <h2>진행 방식</h2>
-        <p>문의 내용에 따라 교육이나 컨설팅의 범위를 협의합니다.</p>
+        <h2>강의는 이렇게<br/>준비합니다</h2>
+        <p>참여자를 먼저 알고 예제와 실습을 정합니다.</p>
       </div>
       <ol class="profile-steps">
         <li><h3>목표를 확인합니다</h3><p>참여자, 현장 상황, 필요한 역량과 해결하고 싶은 업무를 살펴봅니다.</p></li>

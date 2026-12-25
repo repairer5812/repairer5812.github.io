@@ -17,8 +17,11 @@ const links = resume.projects.map(project => ({
   <div class="profile-projects">
     {links.map(project => (
       <article>
+        <img src={project.image} alt={`${project.name} 화면`} width="1200" height="675" loading="lazy" decoding="async" />
+        <div>
         <h3><a href={project.url}>{project.name} <span aria-hidden="true">↗</span></a></h3>
         <p>{project.summary}</p>
+        </div>
       </article>
     ))}
   </div>

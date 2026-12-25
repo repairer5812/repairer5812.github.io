@@ -4,35 +4,35 @@ import ProfileHero from '../components/ProfileHero.astro';
 import ProfileInquiry from '../components/ProfileInquiry.astro';
 import ProfileProjects from '../components/ProfileProjects.astro';
 import resume from '../data/resume.json';
-import { career } from '../data/profile';
+import WhyMe from '../components/WhyMe.astro';
+import { certificates, jobs, schools } from '../data/career';
 import '../styles/profile.css';
 ---
-<Base title="최경찬 소개 | 교육 경력, AI 연구 및 학업" description="수학 교사, AI 교육 커리큘럼 개발 및 공공 교육 프로젝트 PM 경험과 고려대학교 SW·AI 융합대학원 학업 및 연구를 소개합니다." activeNav="about">
+<Base title="최경찬 소개 | 알파코 AX팀장, 경력과 학력" description="알파코 AX팀장 최경찬의 경력과 학력입니다. 미국 뉴저지, 한영외고, 정신여고 수학 교사와 광성드림학교 정보교사를 거쳐 고려대학교에서 AI 석사과정을 밟고 있습니다." activeNav="about" pageType="ProfilePage">
   <ProfileHero about />
   <section class="profile-section wrap" id="career">
     <div class="profile-section-head">
-      <h2>교육 현장과<br/>프로젝트 경험</h2>
-      <p>수업에서 학습자의 이해를 돕는 일부터 교육 프로그램을 기획하고 운영하는 일까지 경험했습니다.</p>
+      <h2>경력</h2>
+      <p>한국과 미국의 학교에서 가르쳤고, 지금은 알파코에서 AX를 맡고 있습니다.</p>
     </div>
-    <div class="profile-services">
-      {career.map(item => <article class="profile-service"><h3>{item.title}</h3><p>{item.description}</p></article>)}
-    </div>
-    <p class="profile-section-note">현재 제공하는 AX 컨설팅, AI 교육, AI 강의의 구체적인 내용은 <a href="/#services">교육 분야</a>에서 확인할 수 있습니다.</p>
+    <ol class="record career">
+      {jobs.map(job => <li><span class="record-year">{job.period}</span><div><strong>{job.org}</strong><p>{job.detail}</p>{job.places.length > 0 && <ul>{job.places.map(place => <li>{place}</li>)}</ul>}</div><span>{job.role}</span></li>)}
+    </ol>
+    <p class="profile-section-note">진행한 연수와 교육 사업은 <a href="/training">강의와 연수</a>에 정리했습니다.</p>
   </section>
+  <WhyMe />
   <section class="profile-section profile-approach" id="study">
     <div class="wrap">
       <div class="profile-section-head">
-        <h2>학업과 연구</h2>
+        <h2>학력과 자격</h2>
         <p>{resume.affiliation}</p>
       </div>
       <div class="profile-research">
         <div>
           <h3>학력</h3>
-          {resume.education.map(item => <article><h4>{item.school}</h4><p>{item.program}, {item.status}</p><p>{item.field.replaceAll('·', ', ')}</p></article>)}
-          <h3 id="thesis">연구 방향</h3>
-          <p class="research-topic">{resume.thesis.topic.replaceAll('·', ', ')}</p>
-          <p>{resume.thesis.desc.replaceAll('·', ', ')}</p>
-          <p>현재 상태: {resume.thesis.status}</p>
+          {schools.map(item => <article><h4>{item.school}</h4><p>{item.major}, {item.status} ({item.period})</p></article>)}
+          <h3 id="certificates">자격</h3>
+          {certificates.map(item => <article><h4>{item.name}</h4><p>{item.issuer}, {item.year}</p></article>)}
         </div>
         <div>
           <h3 id="interests">관심 분야</h3>

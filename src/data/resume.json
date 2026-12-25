@@ -21,14 +21,6 @@
       "desc": "강화학습. 현재 관심을 넓혀 가는 중인 분야."
     }
   ],
-  "education": [
-    {
-      "school": "고려대학교 SW·AI 융합대학원",
-      "program": "석사과정 (61기)",
-      "field": "LLM·생성형 AI, 멀티모달",
-      "status": "재학 중"
-    }
-  ],
   "skills": [
     {
       "group": "언어·런타임",
@@ -57,11 +49,6 @@
       ]
     }
   ],
-  "thesis": {
-    "topic": "학교·모바일 유휴 컴퓨팅 풀링 LLM",
-    "desc": "학교와 모바일 기기의 유휴 컴퓨팅 자원을 모아 LLM 워크로드를 돌리는 방향을 연구 주제로 좁히는 중입니다. 선행연구를 검토한 뒤 측정 스터디와 Preemption-aware 스케줄러 하이브리드를 잠정 방향으로 보고 있습니다.",
-    "status": "주제 좁히는 중"
-  },
   "projects": [
     {
       "name": "Thesis Research Intelligence",
@@ -71,7 +58,8 @@
         "Vanilla JS",
         "Chart.js",
         "GitHub Pages"
-      ]
+      ],
+      "image": "/images/work-thesis.webp"
     },
     {
       "name": "AI Study Hub",
@@ -81,7 +69,8 @@
         "LLM 자동채점",
         "Cloudflare Worker",
         "실시간 랭킹"
-      ]
+      ],
+      "image": "/images/work-study-hub.webp"
     },
     {
       "name": "인공지능 전공자를 위한 선형대수학",
@@ -91,7 +80,8 @@
         "25회차",
         "6축 진단",
         "레이더 차트"
-      ]
+      ],
+      "image": "/images/work-linear-algebra.webp"
     }
   ],
   "contact": {

@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import Comments from '../../components/Comments.astro';
+import { articleNode } from '../../data/structured';
 import '../../styles/blog.css';
 
 export async function getStaticPaths() {
@@ -14,6 +15,8 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const url = new URL(`/blog/${post.id}/`, Astro.site).href;
+const description = post.data.summary ?? post.data.title;
 
 const fmt = (d: Date) =>
   `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
@@ -22,7 +25,8 @@ const fmt = (d: Date) =>
 <Base
   activeNav="blog"
   title={`${post.data.title} · 최경찬`}
-  description={post.data.summary ?? post.data.title}
+  description={description}
+  schema={[articleNode(url, post.data.title, description, post.data.date)]}
 >
   <article class="wrap">
     <header class="post-header">

@@ -1,0 +1,9 @@
+---
+import { strengths } from '../data/career';
+---
+<section class="why" id="strengths">
+  <div class="wrap">
+    <h2>가르치는 일과 만드는 일을<br/>둘 다 해 온 강사입니다</h2>
+    <dl>{strengths.map(item => <div><dt>{item.title}</dt><dd>{item.body}</dd></div>)}</dl>
+  </div>
+</section>

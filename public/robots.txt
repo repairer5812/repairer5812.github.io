@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://repairer5812.github.io/sitemap.xml

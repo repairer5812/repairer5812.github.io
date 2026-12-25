@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProfileInquiry from '../../components/ProfileInquiry.astro';
+import Programs from '../../components/Programs.astro';
+import { faqs, lectures, programs } from '../../data/training';
+import { faqNode } from '../../data/structured';
+import { inquiryUrl } from '../../data/profile';
+import '../../styles/profile.css';
+---
+<Base title="최경찬 강의, 연수 이력 | 바이브코딩, AI 에이전트, 교원 연수" description="최경찬이 진행한 AI 강의와 연수를 소개합니다. 효청보건고등학교 교원 연수, 광주여자대학교 시민 과정, 디지털새싹 강사 워크숍 등입니다." activeNav="training" schema={[faqNode(faqs)]}>
+  <section class="page-head wrap">
+    <h1>강의 프로그램과 이력</h1>
+    <p class="page-lead">교사, 시민과 재직자, 교육 강사가 AI로 필요한 도구를 직접 만드는 강의입니다. 아래는 실제로 진행한 과정이며, 기관의 상황에 맞춰 내용을 바꿉니다.</p>
+    <div class="profile-actions">
+      <a class="profile-button" href={inquiryUrl}>강의 문의하기 <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section class="training-block wrap" id="cases"><h2 class="profile-visually-hidden">강의 프로그램</h2><Programs full /></section>
+  <section class="profile-section wrap" id="lectures">
+    <div class="profile-section-head"><h2>그 밖의 강의</h2><p>위 프로그램 외에 직접 강의한 과정입니다.</p></div>
+    <ul class="record">
+      {lectures.map(item => <li><span class="record-year">{item.year}</span><strong>{item.title}</strong><span>{item.client}</span></li>)}
+    </ul>
+  </section>
+  <section class="profile-section profile-approach" id="programs">
+    <div class="wrap">
+      <div class="profile-section-head"><h2>기획하고 운영한<br/>교육 사업</h2><p>강의가 아니라 PM, 기획, 교육과정 개발로 참여한 사업입니다.</p></div>
+      <ul class="record">
+        {programs.map(item => <li><span class="record-year">{item.year}</span><strong>{item.title}</strong><span>{item.role}</span></li>)}
+      </ul>
+    </div>
+  </section>
+  <section class="profile-section wrap" id="faq">
+    <div class="profile-section-head"><h2>자주 묻는 질문</h2></div>
+    <dl class="faq">{faqs.map(item => <div><dt>{item.q}</dt><dd>{item.a}</dd></div>)}</dl>
+  </section>
+  <ProfileInquiry />
+</Base>

@@ -34,6 +34,7 @@ web
 ## Capabilities and Constraints
 
 - Astro 정적 사이트, GitHub Pages 배포(main에 올리면 Actions가 빌드와 배포). 서버와 로그인이 없다. 개인별 진도 같은 상태는 방문자의 브라우저에만 남는다.
+- 검색: `/sitemap.xml`과 `/llms.txt`는 데이터에서 빌드하고 `public/robots.txt`가 사이트맵을 가리킨다. 새 최상위 화면을 만들면 `src/pages/sitemap.xml.ts`에 주소를 더한다.
 - 콘텐츠 컬렉션: `blog`, `notes`. 과목 목록은 `src/data/courses.json`.
 - 공부 경로는 `/공부`, `/공부/[과목]`, `/공부/[과목]/[노트]`. 최상위만 한글이고 하위는 영문 slug다. 메뉴 이름은 2026-10-14에 '수업'에서 '공부'로 바꿨고, 예전 `/수업` 주소는 `astro.config.mjs`의 `redirects`가 새 주소로 넘긴다. 내비의 공부는 사용자 결정(2026-10-14)에 따라 AI Study Hub(`/ai-study-hub/`)로 바로 연결한다. 통합 사이트의 `/공부`는 홈의 학습 자료와 푸터에서 연결한다. 기존 노트 경로와 리디렉션은 유지한다. 과목에 시험 준비 연결이 있으면 `courses.json`의 `prep.url`로 AI Study Hub에 보낸다.
 - 블록 수식은 `$$` 한 줄, 본문, `$$` 한 줄의 세 줄로 써야 한다. 한 줄에 쓰면 인라인으로 그려지고 오류도 나지 않는다.
@@ -55,7 +56,9 @@ web
 - 과목: `src/data/courses.json` (2026-2학기 통계적학습개론, 텍스트마이닝, 소셜미디어 분석)
 - 수업 노트: `src/content/notes/` (통계적학습개론 Preliminaries 복습노트)
 - 만든 것: `src/data/projects.json` (GitHub 저장소에서 자동 갱신)
-- 이력: `src/data/resume.json`
+- 경력, 학력, 자격: `src/data/career.ts` (2026-12-25 경찬님이 알려 준 내용. 화면, JSON-LD, `/llms.txt`가 함께 쓴다)
+- 강의와 연수: `src/data/training.ts` (직접 강의한 것과 기획, 운영한 것을 나눈다. 근거가 있는 것만 넣는다)
+- 관심 분야, 공개 자료: `src/data/resume.json`
 - 자료 큐레이션: `src/data/resources.json`
 - 없는 것: 방문자 수, 사용 후기, 실제 시험 기출. 이후 작업에서 지어내지 않는다.
 

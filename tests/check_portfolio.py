@@ -1,6 +1,7 @@
 """Check built portfolio locally; --release also checks approved external migration."""
 import argparse
 import hashlib
+import json
 import re
 import subprocess
 from html.parser import HTMLParser
@@ -11,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 SITE = "https://repairer5812.github.io"
 FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfUPBREQQyVwoauQWz_iZjrmt7HWYfTQ-H3r6cyFnIx2NP4vQ/viewform"
-PHOTO_HASH = "eb2bdf616a9c973d53d39aca102750149482104f3e7c3a0458ceca399fff2e14"
+PHOTO_HASH = "73ea1536419e367d8bc62dd0ee599bb37f2b4521c54656f915b89d0124ff054e"
 EXTERNAL_PROJECTS = {"ai-study-hub", "thesis-research", "linear-algebra-for-ai", "saessak-ai-agent-workshop"}
 PROHIBITED = re.compile(r"forte" + r"labs|포르" + r"테", re.I)
 
@@ -46,6 +47,68 @@ def status(url):
                           capture_output=True, text=True).stdout
 
 
+def json_ld(page):
+    return [json.loads(raw) for raw in
+            re.findall(r'<script type="application/ld\+json">(.*?)</script>', page.text, re.S)]
+
+
+def check_profile(pages, errors):
+    """2026-12-25 경찬님이 알려 준 학력과 경력이 공개 화면에 있고, 빼라고 한 곳은 없다."""
+    about = pages["/about/"].text
+    for word in ("알파코", "AX혁신실", "뉴저지", "한영외국어고등학교", "정신여자고등학교", "헤이븐기독학교",
+                 "광성드림학교", "정보교사", "수학교육과", "한양사이버대학교", "컴퓨터공학과", "석사과정"):
+        check(word in about, f"8 /about/: missing {word}", errors)
+    training = pages.get("/training/")
+    check(training is not None, "8 missing /training/", errors)
+    if training:
+        for word in ("효청보건고등학교", "광주여자대학교", "디지털새싹"):
+            check(word in training.text, f"8 /training/: missing {word}", errors)
+        check("—" not in training.text and " · " not in training.text, "8 /training/: copy punctuation", errors)
+    # 공개하지 않기로 한 표현은 저장소 밖 목록(tests/private_terms.txt, 한 줄에 정규식 하나)에서 읽는다.
+    # 블로그 글은 쓴 날의 기록이라 고치지 않으므로 뺀다.
+    terms_file = Path(__file__).with_name("private_terms.txt")
+    terms = [t for t in terms_file.read_text(encoding="utf-8").splitlines() if t] if terms_file.is_file() else []
+    if not terms:
+        print("8 private terms: skipped (no local list)")
+    texts = {route: page.text for route, page in pages.items() if not route.startswith("/blog/")}
+    texts["llms.txt"] = (DIST / "llms.txt").read_text() if (DIST / "llms.txt").is_file() else ""
+    for route, text in texts.items():
+        for term in terms:
+            check(not re.search(term, text, re.I), f"8 private term {route}", errors)
+    for route, page in pages.items():
+        for name, attrs in page.tags:
+            if name == "img" and route in ("/", "/about/", "/training/"):
+                check(bool(attrs.get("alt")) and "width" in attrs and "height" in attrs,
+                      f"8 img alt/size {route} {attrs.get('src')}", errors)
+
+
+def check_discovery(pages, errors):
+    """검색 엔진(SEO)과 생성형 AI 검색(GEO)이 읽는 파일과 구조화 데이터."""
+    for route in ("/", "/about/", "/training/"):
+        if route not in pages:
+            continue
+        graph = [node for block in json_ld(pages[route]) for node in block.get("@graph", [block])]
+        types = {node.get("@type") for node in graph}
+        check("Person" in types and "WebSite" in types, f"9 {route}: Person/WebSite JSON-LD {types}", errors)
+        metas = {a.get("name") or a.get("property"): a.get("content") for t, a in pages[route].tags if t == "meta"}
+        check(metas.get("twitter:card") == "summary_large_image", f"9 {route}: twitter card", errors)
+        image = metas.get("og:image", "")
+        check(image.startswith(SITE) and resolve_file(urlsplit(image).path).is_file(), f"9 {route}: og:image", errors)
+    files = {name: DIST / name for name in ("robots.txt", "sitemap.xml", "llms.txt")}
+    for name, path in files.items():
+        check(path.is_file(), f"9 absent {name}", errors)
+    if not all(path.is_file() for path in files.values()):
+        return
+    check(f"Sitemap: {SITE}/sitemap.xml" in files["robots.txt"].read_text(), "9 robots sitemap", errors)
+    listed = {unquote(urlsplit(u).path) for u in re.findall(r"<loc>([^<]+)</loc>", files["sitemap.xml"].read_text())}
+    expected = {r for r in pages if not r.startswith("/수업/")}
+    check(listed == expected, f"9 sitemap differs {listed ^ expected}", errors)
+    llms = files["llms.txt"].read_text()
+    check(llms.startswith("# ") and "\n> " in llms, "9 llms.txt format", errors)
+    for word in ("알파코", "정보교사", "효청보건고등학교", "/training/"):
+        check(word in llms, f"9 llms.txt missing {word}", errors)
+
+
 def run(args):
     errors = []
     pages = {"/" + str(p.relative_to(DIST)).removesuffix("index.html"): Page(p)
@@ -74,12 +137,14 @@ def run(args):
             check(not other, f"4 unexpected email {other}: {path.relative_to(DIST)}", errors)
     for route in ("/", "/about/"):
         check("mailto:repairer5812@gmail.com" in pages[route].text, f"4 public email missing on {route}", errors)
-    for path in ("/blog/", "/공부/", "/about/", "/자료/", "/수업/"):
+    check_profile(pages, errors)
+    check_discovery(pages, errors)
+    for path in ("/blog/", "/공부/", "/about/", "/training/", "/자료/", "/수업/"):
         check(path in pages, f"3 missing route {path}", errors)
     for path in ("/blog", "/공부", "/about", "/자료"):
         check(any(h.rstrip("/") == path for h in home.attrs("a", "href")), f"3 integrated link {path}", errors)
     check(re.search(r'<nav[^>]*>.*?href="https://repairer5812.github.io/ai-study-hub/"[^>]*>공부</a>.*?</nav>', home.text, re.S), "3 study menu follows approved AI Study Hub destination", errors)
-    for route, anchors in {"/": ("top", "about", "work"), "/about/": ("interests", "skills", "thesis", "projects")}.items():
+    for route, anchors in {"/": ("top", "about", "work"), "/about/": ("interests", "skills", "projects")}.items():
         ids = {a.get("id") for _, a in pages[route].tags}
         for anchor in anchors:
             check(anchor in ids, f"3 legacy anchor {route}#{anchor}", errors)

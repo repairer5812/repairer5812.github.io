@@ -2,20 +2,29 @@
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { pageGraph } from '../data/structured';
 
 interface Props {
   title?: string;
   description?: string;
-  activeNav?: 'home' | 'about' | 'courses' | 'blog' | 'resources';
+  activeNav?: 'home' | 'about' | 'training' | 'courses' | 'blog' | 'resources';
+  /** 페이지별로 더할 JSON-LD 노드 */
+  schema?: object[];
+  pageType?: 'WebPage' | 'ProfilePage';
 }
 
 const {
   title = '최경찬 · Kyungchan Choi',
   description = '최경찬 · 고려대학교 SW·AI 융합대학원 석사과정생. LLM, AI4Science, 멀티모달을 공부하며 학습 도구와 연구 인텔리전스 사이트를 만듭니다.',
   activeNav,
+  schema = [],
+  pageType = 'WebPage',
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 if (!canonical.pathname.endsWith('/')) canonical.pathname += '/';
+const ogImage = new URL('/images/og.png', Astro.site).href;
+// '<'를 바꿔 두어 본문 문구가 script 태그를 닫지 못하게 한다.
+const jsonLd = JSON.stringify(pageGraph(canonical.href, title, description, schema, pageType)).replaceAll('<', '\\u003c');
 ---
 
 <!doctype html>
@@ -29,10 +38,20 @@ if (!canonical.pathname.endsWith('/')) canonical.pathname += '/';
   <meta property="og:description" content={description} />
   <link rel="canonical" href={canonical.href} />
   <meta property="og:url" content={canonical.href} />
-  <meta property="og:image" content={new URL("/images/portrait.jpg", Astro.site).href} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="최경찬, 알파코 AX혁신실 AX팀장" />
+  <meta property="og:site_name" content="최경찬" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <meta name="theme-color" content="#862633" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ko_KR" />
   <title>{title}</title>
+  <script type="application/ld+json" is:inline set:html={jsonLd} />
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
